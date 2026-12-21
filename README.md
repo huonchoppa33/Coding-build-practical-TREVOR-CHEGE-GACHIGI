@@ -1,120 +1,105 @@
-# Task Reminder Application
+# College Task Reminder Application
 
 ## Project overview
 
-A beginner-friendly Python task reminder program for college students. It asks the user to enter at least three tasks, stores them in a Python list, and displays them in a numbered list.
+A beginner-friendly Python desktop application for college students. It uses a simple graphical interface to add, view, delete and complete tasks. Each task can include a due date, due time and location. The program checks due times and displays an on-screen reminder alert.
+
+Tasks are kept in a Python list while the application is open. They are not saved permanently after the application is closed.
 
 ## Original AI prompt
 
 > Build a simple python based task reminder application for college students. Include an icon where the user can add , delete or create a task , set the specified time of the task to be done , add an alert, location of where the task should take place .include an animation when a task has already been done or is to be done.make it beginner friendly
 
-## AI coding tool used
+## AI tool used
 
-- **Tool:** ChatGPT (OpenAI)
-- **Model:** GPT-6
-- **How it was used:** To generate a beginner-friendly Python starting point, explain the code, and help review and test the program. The generated code was reviewed rather than accepted blindly.
+- **AI coding assistant:** ChatGPT by OpenAI
+- **Model used:** GPT-6
+- **How it was used:** ChatGPT helped generate and explain a beginner-friendly Python solution. I reviewed the code and checked that it uses a list and loops rather than accepting generated code without review.
 
-## How to run the program
+## Requirements
 
-1. Make sure Python 3 is installed.
-2. Open a terminal in the folder containing `task_reminder.py`.
-3. Run:
+- Python 3
+- Tkinter (included with most standard Python installations)
+- No third-party packages are required.
+
+## How to run
+
+1. Install Python 3.
+2. Download or clone this repository.
+3. Open a terminal in the project folder.
+4. Run:
 
 ```bash
 python task_reminder.py
 ```
 
-4. Enter a number of tasks (at least 3), then type each task when prompted.
+A desktop window should open. Enter a task name, date in `YYYY-MM-DD` format, time in 24-hour `HH:MM` format, and an optional location. Click **Add Task**. Select a task to mark it done or delete it.
 
-## Main code explanation
+Keep the application open for due-time reminder alerts to appear.
 
-The program uses a Python list named `tasks` to store the task descriptions entered by the user.
+## Main code explanation: list and loops
 
-- `tasks = []` creates an empty list.
-- The `for` loop asks the user for each task.
-- `tasks.append(task)` adds each valid task to the list.
-- `enumerate(tasks, start=1)` loops through the stored tasks and gives each one a number starting from 1.
-- The final `print` statements display the numbered task list.
+The application uses a list called `self.tasks` to store all tasks:
 
-This demonstrates the use of a **list**, **loops**, user input, and output.
-
-## Test cases and observed results
-
-The program was run with the following two sets of inputs. Both runs completed successfully (exit code 0).
-
-### Test case 1 — Three valid tasks
-
-**Input:**
-
-```text
-3
-Attend lecture
-Complete assignment
-Study biology
+```python
+self.tasks = []
 ```
 
-**Observed result:**
+Each task is stored as a dictionary containing its title, due date/time, location, completion status and alert status. When a new task is added, `self.tasks.append(task)` places it in the list.
 
-```text
-=== YOUR TASKS ===
-1. Attend lecture
-2. Complete assignment
-3. Study biology
+The program uses loops in important places:
 
-You have successfully saved your tasks for this session.
-```
+- `for number, task in enumerate(self.tasks, start=1)` goes through the list and displays every task in the numbered task list.
+- `for task in self.tasks` checks each task to see whether its reminder time has arrived.
 
-**Result:** Pass. The program accepted three tasks, stored them, and displayed them in the correct numbered order.
+This confirms that the program uses **both a list and loops**, as required by the practical. The separate `add_task`, `delete_task` and `mark_task_done` functions make the main operations easier to understand and test.
 
-### Test case 2 — Too few tasks, then valid input
+## Test cases
 
-**Input:**
+The following are practical manual test cases for the graphical application. Run them on a computer with Python and Tkinter to confirm the visible results.
 
-```text
-2
-3
-Library research
-Group meeting
-Submit report
-```
+### Test case 1 — Add and display at least three tasks
 
-**Observed result:**
+**Steps / input:**
 
-The program displayed:
+1. Open the program.
+2. Add: `Attend lecture`, date today, a time later than the current time, location `Lecture Room 2`.
+3. Add: `Complete assignment`, date today, a later time, location `Library`.
+4. Add: `Study biology`, date today, a later time, location `Home`.
 
-```text
-Please enter at least 3 tasks.
-```
+**Expected result:** All three tasks appear in the task list with their date, time and location. Each task is numbered and initially shows `○ TO DO`.
 
-It then asked for the number again. After the user entered 3 and supplied the task names, it displayed:
+**Observed result to record after running:** __________________________________
 
-```text
-=== YOUR TASKS ===
-1. Library research
-2. Group meeting
-3. Submit report
+### Test case 2 — Complete and delete tasks
 
-You have successfully saved your tasks for this session.
-```
+**Steps / input:**
 
-**Result:** Pass. The program rejected a number below three, allowed the user to try again, and then displayed the three tasks correctly.
+1. Select `Attend lecture` in the list and click **Mark as Done**.
+2. Select `Complete assignment` and click **Delete Selected**.
 
-## Improvement / correction made
+**Expected result:** The completed task changes to `✓ DONE` and a green completion message appears briefly. The deleted task disappears from the list.
 
-Input validation was included to make the program more reliable for beginners:
+**Observed result to record after running:** __________________________________
 
-1. It checks that the user enters at least three tasks. If the number is too small, it displays an error message and asks again.
-2. It catches non-numeric input using `try/except ValueError`, instead of allowing the program to crash.
-3. It uses `.strip()` and checks for an empty task, so a blank entry is not added to the list.
+### Additional reminder check
 
-The minimum-task validation was verified in Test case 2. The program also handles invalid numbers and blank task entries by asking the user to try again.
+Add a task with today's date and a time about one minute in the future. Leave the application open. At or after the due time, an on-screen reminder should show the task name and location. The application checks reminders every 15 seconds.
 
-## Scope and current limitations
+## Improvement / correction I made
 
-The original prompt describes a graphical interface with icons, task deletion, scheduled times, alerts, locations, and animations. The current `task_reminder.py` is a **console-based practical version** focused on the examination's stated core requirements: entering at least three tasks, storing them in a list, and displaying them in a numbered list.
+During my review, I improved the first simple console version into a Tkinter desktop application. I added separate functions for adding, deleting and completing tasks, plus validation for blank task names and incorrectly formatted dates or times. I also added a reminder check and a completion animation/message.
 
-The current version does **not** yet provide a graphical interface, delete or edit controls, scheduled notifications, location fields, animations, or permanent file/database storage. These would be future improvements; they should not be considered completed features.
+One important correction was to validate the date and time before saving a task. This prevents incorrectly formatted date/time values from being accepted and causing reminder-checking errors.
+
+## Limitations
+
+- Tasks are stored in memory only. Closing the application clears the task list.
+- Alerts are on-screen pop-up messages, not phone notifications or sound alarms.
+- The completion animation is a brief colour-changing status message, not a complex moving animation.
+- The app must remain open to check due times and show alerts.
+- The program is a desktop Tkinter application, not a mobile app.
 
 ## Conclusion
 
-The program meets the core Task 4 practical requirements. It uses a list and loops, accepts at least three tasks, displays them in numbered order, and has been tested with two different input sets. The code is kept simple so a beginner can read and explain it.
+The program demonstrates Python lists, loops, functions, input validation and a simple graphical user interface. It supports adding, deleting and completing tasks, recording a due date/time and location, and displaying reminder alerts. Run the test cases above and write the actual observed results before submitting the practical.
